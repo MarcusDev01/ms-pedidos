@@ -5,6 +5,7 @@ import com.github.cidarosa.ms.pedidos.entities.Pedido;
 import com.github.cidarosa.ms.pedidos.entities.Status;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -38,6 +39,7 @@ public class PedidoDto {
 
     private BigDecimal valorTotal;
 
+    @NotEmpty(message = "pedido deve ter pelo menos 1 item")
     private List<@Valid ItemDoPedidoDto> itens = new ArrayList<>();
 
     public PedidoDto(Pedido pedido) {
